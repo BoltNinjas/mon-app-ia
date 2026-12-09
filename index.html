@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>etudeIA - Ton assistant d'etudes intelligent</title>
+</head>
+<body style="background-color: #f5f5f7; margin: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; color: #1d1d1f;">
+
+  <!-- Barre de navigation style Apple -->
+  <nav style="background: rgba(22, 22, 23, 0.85); backdrop-filter: blur(20px); height: 48px; display: flex; justify-content: space-between; align-items: center; padding: 0 24px; color: #f5f5f7; position: sticky; top: 0;">
+    <span style="font-weight: 600; font-size: 15px;">EtudeIA</span>
+    <span id="compteurBadge" style="background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 999px; font-size: 12px;">
+      5 essais gratuits restants
+    </span>
+  </nav>
+
+  <!-- En-tete -->
+  <header style="text-align: center; padding: 40px 20px 20px 20px;">
+    <h1 style="font-size: 32px; margin: 0 0 10px 0;">Revise deux fois plus vite.</h1>
+    <p style="color: #515154; margin: 0;">Colle tes notes de cours ou pose une question difficile pour obtenir un resume clair et un mini-quiz.</p>
+  </header>
+
+  <!-- Fenetre principale du Chat -->
+  <main style="max-width: 680px; margin: 20px auto; background: #ffffff; border-radius: 20px; padding: 24px; box-shadow: 0 8px 30px rgba(0,0,0,0.06);">
+
+    <!-- Zone des messages -->
+    <div id="zoneChat" style="height: 380px; overflow-y: auto; border-bottom: 1px solid #e5e5ea; padding-bottom: 16px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 12px;">
+      <div style="background: #f2f2f7; padding: 12px 16px; border-radius: 16px; max-width: 80%; align-self: flex-start; line-height: 1.5;">
+        Salut ! Colle un paragraphe de ton cours ou pose-moi une question, et je vais te l'expliquer simplement.
+      </div>
+    </div>
+
+    <!-- Zone de saisie -->
+    <div id="zoneSaisie" style="display: flex; gap: 10px;">
+      <input id="champMessage" type="text" placeholder="Ex: Explique-moi la photosynthese simplement..." onkeypress="if(event.key === 'Enter') envoyerMessage()" style="flex: 1; padding: 12px 16px; border: 1px solid #d1d1d6; border-radius: 999px; font-size: 15px; outline: none;">
+      <button onclick="envoyerMessage()" style="background: #0071e3; color: white; border: none; padding: 12px 24px; border-radius: 999px; font-weight: 600; cursor: pointer;">
+        Envoyer
+      </button>
+    </div>
+
+    <!-- Fenetre d'abonnement (cachee jusqu'e la 5e question) -->
+    <div id="boitePaywall" style="display: none; text-align: center; background: #f5f5f7; padding: 24px; border-radius: 16px; margin-top: 10px;">
+      <h3 style="margin: 0 0 8px 0;">Tu as utilise tes 5 messages gratuits</h3>
+      <p style="color: #515154; font-size: 14px; margin: 0 0 16px 0;">Passe a <strong>etudeIA Pro</strong> pour poser des questions illimitées et préparer tous tes examens.</p>
+      <a id="lienStripe" href="https://stripe.com" target="_blank" style="display: inline-block; background: #0071e3; color: white; text-decoration: none; padding: 12px 28px; border-radius: 999px; font-weight: 600;">
+        Debloquer l'acces illimite - 9,99 $/mois
+      </a>
+    </div>
+
+  </main>
+
+  <script src="site.js"></script>
+</body>
+</html>
